@@ -1,0 +1,16 @@
+### Probar el método STORE (Crear contacto)
+POST http://127.0.0.1:8000/api/users
+Content-Type: application/json
+X-Tenant: empresa1
+
+{
+    "nombre": "Jesus Alberto Moreno",
+    "correo": "jesus.alberto@mail.com",
+    "numero_de_telefono": "7711234567",
+    "foto_url": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde"
+}
+
+###
+### Probar el método INDEX (Listar contactos)
+GET http://127.0.0.1:8000/api/users
+X-Tenant: empresa1
