@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Image extends Model
 {
@@ -20,8 +21,8 @@ class Image extends Model
      * Obtener el modelo propietario (puede ser User, Contact, etc.).
      * Relación polimórfica inversa.
      */
-    public function imageable()
+    public function imageable(): MorphTo 
     {
-        return $this->morphTo();
+        return $this->morphTo(Image::class, 'imageable');
     }
 }

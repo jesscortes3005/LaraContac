@@ -147,7 +147,7 @@ return [
      */
     'migration_parameters' => [
         '--force' => true,
-        '--path' => [database_path('migrations/tenant')],
+        '--path' => [database_path('tenant')], // 🚀 Corregido apuntando a la nueva carpeta
         '--realpath' => true,
     ],
     /**

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ContactController;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
+use Stancl\Tenancy\Middleware\InitializeTenancyByRequestData;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,17 +35,17 @@ Route::middleware([
 |--------------------------------------------------------------------------
 | Rutas para la API Móvil (Android Studio)
 |--------------------------------------------------------------------------
-| Aquí usamos InitializeTenancyByHeader. Este middleware leerá la cabecera HTTP 
-| 'X-Tenant' que mandará Android y cargará automáticamente la base de datos 
-| del Tenant cuyo ID coincida con ese UUID o valor enviado.
+| Aquí usamos InitializeTenancyByRequestData. Este middleware leerá los datos
+| de la petición (Headers, Query Params o Body) para identificar al inquilino
+| y cargar automáticamente su base de datos/esquema correspondiente.
 */
 
 Route::middleware([
     'api',
-    // Inicializa al inquilino usando un header personalizado de la app móvil (ej: X-Tenant)
-    \Stancl\Tenancy\Middleware\InitializeTenancyByHeader::class, 
+    // SE CAMBIÓ: Ahora usa el middleware correcto del paquete stancl/tenancy
+    \Stancl\Tenancy\Middleware\InitializeTenancyByRequestData::class, 
 ])->prefix('api')->group(function () {
     
     // Ruta solicitada: api/users usando los métodos index y store
-    Route::apiResource('users', ContactController::class)->only(['index', 'store']);
+    Route::apiResource('users', ContactController::class)->only(['index', 'store','show','destroy']);
 });

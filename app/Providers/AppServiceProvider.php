@@ -19,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // 🚀 Limita el path de migración por defecto en consola para que no sea recursivo en Laravel 11
+        if ($this->app->runningInConsole()) {
+            $this->app->afterResolving('migrator', function ($migrator) {
+                $migrator->path(database_path('migrations'));
+            });
+        }
     }
 }
